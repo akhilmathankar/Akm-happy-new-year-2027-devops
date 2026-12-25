@@ -60,7 +60,9 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USERNAME }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          fingerprint: SHA256:SCfbrcHabioymvA/LpYvMcUCLmRrS3BYi4TDIp01c0M
+          #fingerprint: SHA256:SCfbrcHabioymvA/LpYvMcUCLmRrS3BYi4TDIp01c0M
+          #fingerprint: SHA256:SCfbrcHabioymvA/LpYvMcUCLmRrS3BYi4TDIp01c0M
+          fingerprint: SHA256:9wW2TDYVJpdBYrcmhSkbhrT6e2/PMGCqp7F2eVMZgqM
           script: |
             sudo docker pull akhilmathankar/akm-happy-new-year-2027:v4
             sudo docker rm -f happy-new-year || true
