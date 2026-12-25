@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merry Christmas & Happy New Year 2027</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -13,21 +16,24 @@
         }
 
         body {
-            height: 100vh;
-            width: 100vw;
+            min-height: 100vh;
+            width: 100%;
             overflow: hidden;
-            background: radial-gradient(circle at bottom, #0f2027 0%, #203a43 40%, #090a0f 100%);
+            background:
+                radial-gradient(circle at top left, #ffe5e5, transparent 40%),
+                radial-gradient(circle at bottom right, #ffd6d6, transparent 40%),
+                linear-gradient(135deg, #ffffff, #fff5f5, #ffffff);
             font-family: 'Poppins', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #fff;
+            color: #7f1d1d;
             position: relative;
         }
 
-        /* Background Canvas for Snow & Fireworks */
+        /* Background Animation Canvas */
         canvas {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
@@ -36,26 +42,32 @@
             z-index: 1;
         }
 
-        /* Main Glassmorphism Card */
+        /* Main White Card */
         .card {
             position: relative;
             z-index: 10;
             text-align: center;
             padding: 45px 60px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid rgba(220, 38, 38, 0.18);
             border-radius: 25px;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow:
+                0 25px 55px rgba(153, 27, 27, 0.13),
+                0 0 30px rgba(220, 38, 38, 0.08);
             max-width: 90%;
-            width: 650px;
+            width: 680px;
             animation: floatCard 4s ease-in-out infinite;
         }
 
         @keyframes floatCard {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
         }
 
         /* Animated Fairy Lights */
@@ -73,41 +85,67 @@
             animation: glow 1.5s infinite alternate;
         }
 
-        .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 15px #ff4d4d; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 15px #ffd700; animation-delay: 0.4s; }
-        .bulb:nth-child(4n+3) { background: #00ff88; box-shadow: 0 0 15px #00ff88; animation-delay: 0.8s; }
-        .bulb:nth-child(4n+4) { background: #00d2ff; box-shadow: 0 0 15px #00d2ff; animation-delay: 1.2s; }
-
-        @keyframes glow {
-            from { opacity: 0.4; transform: scale(0.85); }
-            to { opacity: 1; transform: scale(1.2); }
+        .bulb:nth-child(4n+1) {
+            background: #dc2626;
+            box-shadow: 0 0 15px #dc2626;
         }
 
+        .bulb:nth-child(4n+2) {
+            background: #fbbf24;
+            box-shadow: 0 0 15px #fbbf24;
+            animation-delay: 0.4s;
+        }
+
+        .bulb:nth-child(4n+3) {
+            background: #16a34a;
+            box-shadow: 0 0 15px #16a34a;
+            animation-delay: 0.8s;
+        }
+
+        .bulb:nth-child(4n+4) {
+            background: #f97316;
+            box-shadow: 0 0 15px #f97316;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.4;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Christmas Heading */
         .christmas-text {
             font-family: 'Great Vibes', cursive;
             font-size: 4.5rem;
-            background: linear-gradient(45deg, #ff4d4d, #ffd700, #ff4d4d);
+            background: linear-gradient(45deg, #991b1b, #ef4444, #b91c1c);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shine 3s linear infinite;
             line-height: 1.2;
-            filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.4));
+            filter: drop-shadow(0 3px 5px rgba(185, 28, 28, 0.15));
         }
 
         .and-text {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             letter-spacing: 5px;
             text-transform: uppercase;
-            color: #d1d5db;
+            color: #78716c;
             margin: 10px 0;
         }
 
+        /* New Year Heading */
         .newyear-text {
             font-size: 2.8rem;
             font-weight: 800;
             letter-spacing: 2px;
-            background: linear-gradient(90deg, #00d2ff, #ffffff, #ffd700, #00d2ff);
+            background: linear-gradient(90deg, #991b1b, #ef4444, #b91c1c);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -115,48 +153,62 @@
         }
 
         @keyframes shine {
-            to { background-position: 200% center; }
+            to {
+                background-position: 200% center;
+            }
         }
 
+        /* Year */
         .year {
             font-size: 5rem;
             font-weight: 800;
-            color: #ffd700;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 165, 0, 0.6);
+            color: #dc2626;
+            text-shadow:
+                0 0 15px rgba(220, 38, 38, 0.25),
+                0 0 35px rgba(220, 38, 38, 0.15);
             margin: 5px 0 15px;
             letter-spacing: 6px;
             animation: pulseYear 2s infinite alternate;
         }
 
         @keyframes pulseYear {
-            from { transform: scale(1); text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); }
-            to { transform: scale(1.06); text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 50px rgba(255, 77, 77, 0.8); }
+            from {
+                transform: scale(1);
+                text-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
+            }
+            to {
+                transform: scale(1.06);
+                text-shadow: 0 0 30px rgba(220, 38, 38, 0.45);
+            }
         }
 
+        /* Message */
         .message {
             font-size: 1.05rem;
-            color: #e2e8f0;
-            line-height: 1.6;
+            color: #57534e;
+            line-height: 1.7;
             margin-bottom: 25px;
-            font-weight: 300;
+            font-weight: 400;
         }
 
+        /* Fireworks Button */
         .btn {
-            padding: 12px 30px;
+            padding: 13px 32px;
             font-size: 1rem;
             font-weight: 600;
-            color: #090a0f;
-            background: linear-gradient(45deg, #ffd700, #ffae00);
+            color: #ffffff;
+            background: linear-gradient(45deg, #b91c1c, #ef4444);
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.3);
             transition: all 0.3s ease;
         }
 
         .btn:hover {
             transform: scale(1.08);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+            background: linear-gradient(45deg, #991b1b, #dc2626);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.45);
         }
 
         .btn:active {
@@ -165,41 +217,84 @@
 
         /* Responsive Design */
         @media (max-width: 600px) {
-            .card { padding: 30px 20px; }
-            .christmas-text { font-size: 3.2rem; }
-            .newyear-text { font-size: 1.8rem; }
-            .year { font-size: 3.5rem; }
-            .message { font-size: 0.95rem; }
+            .card {
+                padding: 30px 20px;
+            }
+
+            .christmas-text {
+                font-size: 3.2rem;
+            }
+
+            .newyear-text {
+                font-size: 1.8rem;
+            }
+
+            .year {
+                font-size: 3.5rem;
+            }
+
+            .message {
+                font-size: 0.95rem;
+            }
+
+            .lights {
+                margin-bottom: 20px;
+            }
+
+            .bulb {
+                width: 10px;
+                height: 10px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <canvas id="canvas"></canvas>
 
     <div class="card">
+
         <div class="lights">
-            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
+            <div class="bulb"></div>
         </div>
 
         <h1 class="christmas-text">Merry Christmas</h1>
-        <div class="and-text">&amp; A Very</div>
+
+        <div class="and-text">& A Very</div>
+
         <h2 class="newyear-text">HAPPY NEW YEAR</h2>
+
         <div class="year">2027</div>
 
         <p class="message">
-            May this festive season fill your life with endless joy, good health, peace, and huge success. Wishing you and your family a magical Christmas and a sparkling New Year ahead! ✨
+            May this festive season fill your life with endless joy,
+            good health, peace, and huge success.
+            Wishing you and your family a magical Christmas
+            and a sparkling New Year ahead! ✨
         </p>
 
-        <button class="btn" id="celebrateBtn">🎉 Launch Fireworks</button>
+        <button class="btn" id="celebrateBtn">
+            🎉 Launch Fireworks
+        </button>
+
     </div>
 
     <script>
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
+
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
 
@@ -208,59 +303,71 @@
             height = canvas.height = window.innerHeight;
         });
 
-        // --- Snowflakes Setup ---
+        // Snowflakes Setup
         const snowflakes = [];
-        const snowCount = 120;
+        const snowCount = 100;
 
         for (let i = 0; i < snowCount; i++) {
             snowflakes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 3.5 + 1,
+                radius: Math.random() * 3 + 1,
                 speedY: Math.random() * 1.5 + 0.5,
                 speedX: Math.random() * 0.8 - 0.4,
-                opacity: Math.random() * 0.7 + 0.3
+                opacity: Math.random() * 0.5 + 0.2,
+                color: Math.random() > 0.5 ? '#dc2626' : '#a8a29e'
             });
         }
 
-        // --- Fireworks Setup ---
+        // Fireworks Setup
         const particles = [];
-        const colors = ['#ff4d4d', '#ffd700', '#00ff88', '#00d2ff', '#ff66ff', '#ffffff'];
+
+        const colors = [
+            '#dc2626',
+            '#ef4444',
+            '#fbbf24',
+            '#ec4899',
+            '#ffffff',
+            '#991b1b'
+        ];
 
         function createFirework(x, y) {
             const count = 60;
             const color = colors[Math.floor(Math.random() * colors.length)];
+
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const speed = Math.random() * 5 + 2;
+
                 particles.push({
                     x: x,
                     y: y,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
                     radius: Math.random() * 2.5 + 1,
-                    color: Math.random() > 0.3 ? color : '#ffffff',
+                    color: Math.random() > 0.3 ? color : '#dc2626',
                     alpha: 1,
                     decay: Math.random() * 0.015 + 0.012
                 });
             }
         }
 
-        // Auto launch fireworks occasionally
+        // Automatic Fireworks
         setInterval(() => {
             const rx = Math.random() * (width * 0.8) + width * 0.1;
             const ry = Math.random() * (height * 0.45) + height * 0.1;
+
             createFirework(rx, ry);
         }, 1800);
 
-        // Click anywhere to launch firework
+        // Click Anywhere to Launch Firework
         window.addEventListener('click', (e) => {
             if (e.target.id !== 'celebrateBtn') {
                 createFirework(e.clientX, e.clientY);
             }
         });
 
-        // Button burst
+        // Button Fireworks
         document.getElementById('celebrateBtn').addEventListener('click', () => {
             for (let i = 0; i < 4; i++) {
                 setTimeout(() => {
@@ -272,15 +379,23 @@
             }
         });
 
-        // --- Animation Loop ---
+        // Animation Loop
         function animate() {
             ctx.clearRect(0, 0, width, height);
 
-            // Draw & update Snow
+            // Draw Snowflakes
             snowflakes.forEach(flake => {
                 ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.arc(
+                    flake.x,
+                    flake.y,
+                    flake.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = flake.color;
+                ctx.globalAlpha = flake.opacity;
                 ctx.fill();
 
                 flake.y += flake.speedY;
@@ -290,36 +405,45 @@
                     flake.y = -5;
                     flake.x = Math.random() * width;
                 }
+
                 if (flake.x > width) flake.x = 0;
                 if (flake.x < 0) flake.x = width;
             });
 
-            // Draw & update Fireworks Particles
+            // Draw Fireworks Particles
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
+
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
                 ctx.fillStyle = p.color;
                 ctx.globalAlpha = p.alpha;
                 ctx.fill();
 
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.05; // gravity
+                p.vy += 0.05;
                 p.alpha -= p.decay;
 
                 if (p.alpha <= 0) {
                     particles.splice(i, 1);
                 }
             }
+
             ctx.globalAlpha = 1;
 
             requestAnimationFrame(animate);
         }
 
-        // Start animation + initial firework
+        // Start Animation
         animate();
-        setTimeout(() => createFirework(width / 2, height * 0.25), 500);
+
+        setTimeout(() => {
+            createFirework(width / 2, height * 0.25);
+        }, 500);
+
     </script>
+
 </body>
 </html>
